@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لغة الجسد - تسجيل الدخول</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&display=swap');
+
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .grid-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath d='M10 0 L0 0 0 10' stroke='%23992BFF' stroke-width='1' opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .float {
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .scale-container {
+            transform: scale(0.90);
+            transform-origin: center center;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body {
+            overflow: hidden;
+        }
+
+        @keyframes blob {
+            0% {
+                transform: translate(0px, 0px) rotate(0deg);
+            }
+
+            30% {
+                transform: translate(30px, -50px) rotate(-5deg);
+            }
+
+            60% {
+                transform: translate(-30px, 30px) rotate(5deg);
+            }
+
+            100% {
+                transform: translate(0px, 0px) rotate(0deg);
+            }
+        }
+
+        .animate-blob {
+            animation: blob 20s infinite;
+        }
+
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+
+        .animation-delay-6000 {
+            animation-delay: 6s;
+        }
+
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fade-in 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body
+    class="min-h-screen overflow-hidden bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-slate-900 dark:via-purple-900 dark:to-slate-900 text-gray-900 dark:text-white transition-all duration-500">
+
+    <div class="fixed inset-0 overflow-hidden">
+        <div class="absolute inset-0 opacity-20"
+            style="background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTSAxMCAwIEwgMCAwIDAgMTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSg5OSwxMDIsMjQxLDAuMSkiIHN0cm9rZS13aWR0aD0iMSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNncmlkKSIvPjwvc3ZnPg=='); background-size: 60px 60px;">
+        </div>
+
+        <div class="absolute inset-0">
+            <div
+                class="absolute top-10 -left-20 w-96 h-96 bg-purple-400/30 dark:bg-purple-600/40 rounded-full blur-3xl animate-blob animation-delay-2000">
+            </div>
+            <div
+                class="absolute top-40 right-10 w-80 h-80 bg-cyan-400/30 dark:bg-cyan-500/40 rounded-full blur-3xl animate-blob animation-delay-4000">
+            </div>
+            <div
+                class="absolute -bottom-20 left-40 w-96 h-96 bg-pink-400/30 dark:bg-pink-500/40 rounded-full blur-3xl animate-blob">
+            </div>
+            <div
+                class="absolute bottom-40 -right-10 w-72 h-72 bg-blue-400/25 dark:bg-blue-500/30 rounded-full blur-3xl animate-blob animation-delay-6000">
+            </div>
+        </div>
+
+        <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent dark:from-black/60">
+        </div>
+    </div>
+
+    <div class="scale-container">
+        <div class="w-full max-w-7xl px-8">
+            <!-- Theme Toggle -->
+            <button id="theme-toggle"
+                class="fixed top-6 left-6 z-50 p-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all hover:scale-110">
+                <i data-lucide="moon" class="w-6 h-6 hidden dark:block text-yellow-300"></i>
+                <i data-lucide="sun" class="w-6 h-6 block dark:hidden text-orange-400"></i>
+            </button>
+
+            <main class="relative z-10 min-h-screen flex items-center justify-center p-6">
+                <div class="w-full max-w-6xl grid lg:grid-cols-2 gap-12 items-center">
+
+                    <!-- Left Side - Hero -->
+                    <div class="hidden lg:flex flex-col space-y-10">
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <i data-lucide="sparkles" class="w-12 h-12 text-cyan-400 animate-pulse"></i>
+                                <h1
+                                    class="text-6xl font-black bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
+                                    لغة الجسد
+                                </h1>
+                            </div>
+                            <p class="text-xl text-gray-300 leading-relaxed">
+                                نظام تحليل لغة الجسد المتطور بالذكاء الاصطناعي للحصول على رؤى سلوكية فورية ودقيقة
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-6">
+                            <div
+                                class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:scale-105 transition">
+                                <div class="text-4xl mb-2">🎯</div>
+                                <div class="text-3xl font-bold">95%</div>
+                                <div class="text-sm text-gray-400">دقة التحليل</div>
+                            </div>
+                            <div
+                                class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:scale-105 transition">
+                                <div class="text-4xl mb-2">⚡</div>
+                                <div class="text-3xl font-bold">التحليل الحي</div>
+                                <div class="text-sm text-gray-400">معالجة فورية</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-2 h-2 bg-cyan-400 rounded-full"></div><span class="text-gray-300">كشف
+                                    العواطف
+                                    في
+                                    الوقت الفعلي</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-2 h-2 bg-purple-400 rounded-full"></div><span class="text-gray-300">إدارة
+                                    أدوار
+                                    المستخدمين</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-2 h-2 bg-pink-400 rounded-full"></div><span class="text-gray-300">لوحة
+                                    تحليلات
+                                    شاملة</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div><span class="text-gray-300">تشفير
+                                    بيانات
+                                    آمن</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side - Form -->
+                    <div class="relative group">
+                        <div
+                            class="absolute -inset-1 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 rounded-3xl blur-xl opacity-40 group-hover:opacity-60 transition">
+                        </div>
+
+                        <div
+                            class="relative bg-slate-800/60 backdrop-blur-2xl rounded-3xl shadow-2xl p-8 md:p-12 border border-white/10">
+
+                            <div class="flex justify-center mb-8">
+                                <div class="relative">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full blur-md opacity-70">
+                                    </div>
+                                    <div class="relative bg-slate-900 p-4 rounded-full">
+                                        <i data-lucide="sparkles" class="w-10 h-10 text-purple-500"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h2 class="text-4xl font-bold text-center mb-3" id="form-title">مرحباً بعودتك</h2>
+                            <p class="text-center text-gray-400 mb-10" id="form-subtitle">أدخل بياناتك للمتابعة</p>
+
+                            <form id="auth-form" class="space-y-6">
+
+                                <!-- Name Field (Register only) -->
+                                <div id="name-field" class="space-y-2 hidden">
+                                    <label class="block text-sm font-medium text-gray-300">الاسم الكامل</label>
+                                    <div class="relative">
+                                        <i data-lucide="user"
+                                            class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                                        <input type="text" id="name" placeholder="محمد أحمد"
+                                            class="w-full pr-12 pl-4 py-4 rounded-xl bg-slate-700/50 border-2 border-slate-600 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/30 text-white outline-none transition">
+                                    </div>
+                                    <p class="text-red-400 text-sm hidden" id="name-error">الاسم يجب أن يكون 2 أحرف على
+                                        الأقل
+                                    </p>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-medium text-gray-300">البريد الإلكتروني</label>
+                                    <div class="relative">
+                                        <i data-lucide="mail"
+                                            class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                                        <input type="email" id="email" dir="ltr" placeholder="mohammed@example.com"
+                                            class="w-full pr-12 pl-4 py-4 rounded-xl bg-slate-700/50 border-2 border-slate-600 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/30 text-white outline-none transition">
+                                    </div>
+                                    <p class="text-red-400 text-sm hidden" id="email-error">من فضلك أدخل بريد إلكتروني
+                                        صحيح
+                                    </p>
+                                </div>
+
+                                <!-- Password -->
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-medium text-gray-300">كلمة المرور</label>
+                                    <div class="relative">
+                                        <i data-lucide="lock"
+                                            class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                                        <input type="password" id="password" dir="ltr" placeholder="••••••••"
+                                            class="w-full pr-12 pl-12 py-4 rounded-xl bg-slate-700/50 border-2 border-slate-600 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/30 text-white outline-none transition">
+                                        <button type="button" id="toggle-password"
+                                            class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white">
+                                            <i data-lucide="eye" class="w-5 h-5"></i>
+                                        </button>
+                                    </div>
+                                    <p class="text-red-400 text-sm hidden" id="password-error">كلمة المرور يجب ألا تقل
+                                        عن 6
+                                        أحرف
+                                    </p>
+
+                                    <!-- Password Strength (Register only) -->
+                                    <div id="strength-meter" class="hidden mt-3">
+                                        <div class="flex justify-between text-sm mb-1">
+                                            <span class="text-gray-400">قوة كلمة المرور:</span>
+                                            <span id="strength-text" class="font-bold text-red-500">ضعيف</span>
+                                        </div>
+                                        <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                                            <div id="strength-bar"
+                                                class="h-full bg-red-500 w-1/4 transition-all duration-300">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Remember me & Forgot (Login only) -->
+                                <div id="login-options" class="flex justify-between text-sm">
+                                    <label class="flex items-center gap-2 cursor-pointer">
+                                        <input type="checkbox" class="w-4 h-4 rounded accent-purple-600">
+                                        <span class="text-gray-400">تذكرني</span>
+                                    </label>
+                                    <a href="#" class="text-purple-400 hover:text-purple-300">نسيت كلمة المرور؟</a>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <button type="submit" id="submit-btn"
+                                    class="w-full py-4 rounded-xl font-bold text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg hover:shadow-purple-600/50 transition-all hover:scale-[1.02] active:scale-98">
+                                    <span id="btn-text">تسجيل الدخول</span>
+                                </button>
+                            </form>
+
+                            <!-- Toggle Login/Register -->
+                            <div class="mt-8 text-center">
+                                <button id="toggle-form" class="text-gray-400 hover:text-white transition">
+                                    ليس لديك حساب؟ <span class="text-purple-400 font-bold hover:underline">إنشاء حساب
+                                        جديد</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const isLogin = () => document.getElementById('name-field').classList.contains('hidden');
+        const toggleForm = () => {
+            const login = isLogin();
+            document.getElementById('name-field').classList.toggle('hidden', login);
+            document.getElementById('login-options').classList.toggle('hidden', !login);
+            document.getElementById('strength-meter').classList.toggle('hidden', login);
+            document.getElementById('form-title').textContent = login ? 'إنشاء حساب جديد' : 'مرحباً بعودتك';
+            document.getElementById('form-subtitle').textContent = login ? 'سجل الآن لبدء الاستخدام' : 'أدخل بياناتك للمتابعة';
+            document.getElementById('btn-text').textContent = login ? 'إنشاء حساب' : 'تسجيل الدخول';
+            document.getElementById('toggle-form').innerHTML = login
+                ? `لديك حساب بالفعل؟ <span class="text-purple-400 font-bold hover:underline">تسجيل الدخول</span>`
+                : `ليس لديك حساب؟ <span class="text-purple-400 font-bold hover:underline">إنشاء حساب جديد</span>`;
+        };
+
+        document.getElementById('toggle-form').addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleForm();
+        });
+
+        document.getElementById('toggle-password').addEventListener('click', () => {
+            const input = document.getElementById('password');
+            const eye = document.querySelector('#toggle-password i[data-lucide="eye"]');
+            const eyeOff = document.querySelector('#toggle-password i[data-lucide="eye-off"]');
+            if (input.type === 'password') {
+                input.type = 'text';
+                eye.classList.add('hidden');
+                eyeOff.classList.remove('hidden');
+            } else {
+                input.type = 'password';
+                eye.classList.remove('hidden');
+                eyeOff.classList.add('hidden');
+            }
+            lucide.createIcons();
+        });
+
+        // Password Strength
+        document.getElementById('password').addEventListener('input', function () {
+            const val = this.value;
+            const strengthBar = document.getElementById('strength-bar');
+            const strengthText = document.getElementById('strength-text');
+            let strength = 0, text = '', color = '';
+
+            if (val.length >= 14) { strength = 100; text = 'قوي جداً'; color = 'bg-green-500'; }
+            else if (val.length >= 10) { strength = 75; text = 'جيد'; color = 'bg-blue-500'; }
+            else if (val.length >= 6) { strength = 50; text = 'متوسط'; color = 'bg-yellow-500'; }
+            else if (val.length > 0) { strength = 25; text = 'ضعيف'; color = 'bg-red-500'; }
+
+            if (!isLogin()) {
+                document.getElementById('strength-meter').classList.remove('hidden');
+                strengthBar.style.width = strength + '%';
+                strengthBar.className = 'h-full transition-all duration-300 ' + color;
+                strengthText.textContent = text;
+                strengthText.className = 'font-bold ' + color.replace('bg-', 'text-');
+            }
+        });
+
+        // Validation
+        document.getElementById('auth-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            let valid = true;
+
+            // Name
+            if (!isLogin()) {
+                const name = document.getElementById('name').value.trim();
+                if (name.length < 2) {
+                    document.getElementById('name-error').classList.remove('hidden');
+                    valid = false;
+                } else {
+                    document.getElementById('name-error').classList.add('hidden');
+                }
+            }
+
+            // Email
+            const email = document.getElementById('email').value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('email-error').classList.remove('hidden');
+                valid = false;
+            } else {
+                document.getElementById('email-error').classList.add('hidden');
+            }
+
+            // Password
+            if (document.getElementById('password').value.length < 6) {
+                document.getElementById('password-error').classList.remove('hidden');
+                valid = false;
+            } else {
+                document.getElementById('password-error').classList.add('hidden');
+            }
+
+            if (valid) {
+                alert(isLogin() ? 'تم تسجيل الدخول بنجاح!' : 'تم إنشاء الحساب بنجاح!');
+            }
+        });
+
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            html.classList.remove('dark');
+        } else {
+            html.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+            lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>
